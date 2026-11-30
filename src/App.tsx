@@ -64,7 +64,7 @@ export default function App() {
             <div className="grid items-stretch gap-8 lg:grid-cols-12">
               <div className="flex flex-col justify-center rounded-xl border border-emerald-500/20 bg-[#0b130d]/95 p-7 md:p-10 lg:col-span-7">
                 <p className="mb-4 text-xs font-medium text-[#9fb3a4]">
-                  Automatización · Ventas 24/7 · Soporte técnico en México
+                  Automatización · Marketing y Redes 24/7 · Soporte técnico en México
                 </p>
 
                 <h1 className="font-display text-balance text-[clamp(2.2rem,4vw,3.5rem)] font-bold leading-[1.12] tracking-tight text-white">
@@ -75,7 +75,7 @@ export default function App() {
                 </h1>
 
                 <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#b4c5b8] md:text-lg">
-                  Automatizamos tus ventas, WhatsApp, cotizaciones, inventarios y facturación CFDI para que recuperes más de 10 horas a la semana. Si algo digital falla o te frena, lo resolvemos rápido y claro.
+                  Automatizamos tus ventas, WhatsApp, marketing, contenido para redes sociales, inventarios y facturación CFDI para que recuperes más de 10 horas a la semana. Si algo digital falla o te frena, lo resolvemos rápido y claro.
                 </p>
 
                 <div className="mt-7 flex flex-wrap items-center gap-4">
@@ -147,7 +147,7 @@ export default function App() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               {PROBLEMS.map((problem) => (
                 <article
                   key={problem.number}
@@ -196,58 +196,84 @@ export default function App() {
             </div>
 
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-              {SPECIALTY_CARDS.map((card) => (
-                <article
-                  key={card.key}
-                  className="group flex flex-col overflow-hidden rounded-xl border border-emerald-500/20 bg-[#0b130d] transition-all duration-150 hover:-translate-y-0.5 hover:border-[#00e65b]/60"
-                >
-                  <div className="aspect-[16/9] w-full overflow-hidden border-b border-emerald-500/15 bg-[#050906]">
-                    <img
-                      src={card.image}
-                      alt={card.imageAlt}
-                      loading="lazy"
-                      referrerPolicy="no-referrer"
-                      className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-[1.03]"
-                    />
-                  </div>
+              {SPECIALTY_CARDS.map((card) => {
+                const isFeatured = card.key === 'marketing';
 
-                  <div className="flex flex-1 flex-col justify-between p-6">
-                    <div>
-                      <h3 className="font-display text-xl font-bold text-white">
-                        <span className="mr-2 font-mono text-base text-[#00e65b] tabular-nums">
-                          {card.number}
-                        </span>
-                        {card.title}
-                      </h3>
-                      <p className="mt-2 text-sm text-[#9fb3a4]">{card.summary}</p>
-
-                      <ul className="mt-5 space-y-2.5">
-                        {card.outcomes.map((outcome) => (
-                          <li
-                            key={outcome}
-                            className="flex items-start gap-2.5 text-sm text-[#dbe6de]"
-                          >
-                            <Check
-                              className="mt-0.5 h-4 w-4 shrink-0 text-[#00e65b]"
-                              aria-hidden="true"
-                            />
-                            <span>{outcome}</span>
-                          </li>
-                        ))}
-                      </ul>
+                return (
+                  <article
+                    key={card.key}
+                    className={`group overflow-hidden rounded-xl border border-emerald-500/20 bg-[#0b130d] transition-all duration-150 hover:-translate-y-0.5 hover:border-[#00e65b]/60 ${
+                      isFeatured
+                        ? 'grid grid-cols-1 md:col-span-2 md:grid-cols-12 md:items-stretch'
+                        : 'flex flex-col'
+                    }`}
+                  >
+                    <div
+                      className={`overflow-hidden bg-[#050906] ${
+                        isFeatured
+                          ? 'aspect-[16/9] border-b border-emerald-500/15 md:col-span-5 md:aspect-auto md:border-b-0 md:border-r'
+                          : 'aspect-[16/9] w-full border-b border-emerald-500/15'
+                      }`}
+                    >
+                      <img
+                        src={card.image}
+                        alt={card.imageAlt}
+                        loading="lazy"
+                        referrerPolicy="no-referrer"
+                        className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-[1.03]"
+                      />
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() => handleOpenSpecialty(card.key)}
-                      className="mt-6 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-emerald-500/35 bg-[#050906] px-4 py-2.5 text-sm font-semibold text-[#00e65b] transition-colors duration-150 hover:border-[#00e65b] hover:bg-[#00e65b] hover:text-[#031508] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00e65b]"
+                    <div
+                      className={`flex flex-1 flex-col justify-between p-6 ${
+                        isFeatured ? 'md:col-span-7 md:p-8' : ''
+                      }`}
                     >
-                      <span>Ver ejemplos reales</span>
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    </button>
-                  </div>
-                </article>
-              ))}
+                      <div>
+                        <h3 className="font-display text-xl font-bold text-white">
+                          <span className="mr-2 font-mono text-base text-[#00e65b] tabular-nums">
+                            {card.number}
+                          </span>
+                          {card.title}
+                        </h3>
+                        <p className="mt-2 text-sm text-[#9fb3a4]">{card.summary}</p>
+
+                        <ul
+                          className={`mt-5 ${
+                            isFeatured
+                              ? 'grid grid-cols-1 gap-2.5 sm:grid-cols-2'
+                              : 'space-y-2.5'
+                          }`}
+                        >
+                          {card.outcomes.map((outcome) => (
+                            <li
+                              key={outcome}
+                              className="flex items-start gap-2.5 text-sm text-[#dbe6de]"
+                            >
+                              <Check
+                                className="mt-0.5 h-4 w-4 shrink-0 text-[#00e65b]"
+                                aria-hidden="true"
+                              />
+                              <span>{outcome}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => handleOpenSpecialty(card.key)}
+                        className={`mt-6 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-emerald-500/35 bg-[#050906] px-5 py-2.5 text-sm font-semibold text-[#00e65b] transition-colors duration-150 hover:border-[#00e65b] hover:bg-[#00e65b] hover:text-[#031508] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00e65b] ${
+                          isFeatured ? 'md:self-start' : 'w-full'
+                        }`}
+                      >
+                        <span>Ver ejemplos reales</span>
+                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      </button>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           </section>
 

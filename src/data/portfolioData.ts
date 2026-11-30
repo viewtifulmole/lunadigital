@@ -1,4 +1,4 @@
-export type SectionKey = 'logistica' | 'tecnologia' | 'infraestructura' | 'seguridad';
+export type SectionKey = 'logistica' | 'tecnologia' | 'infraestructura' | 'seguridad' | 'marketing';
 
 export interface MediaItem {
   type: 'image' | 'youtube' | 'video';
@@ -69,6 +69,7 @@ export const SOCIAL_LINKS = {
 export const SERVICE_OPTIONS: string[] = [
   'Automatizar tareas manuales / Excel / Facturación',
   'Atención automática 24/7 y más ventas',
+  'Automatizar marketing, Reels y contenido para redes sociales',
   'Crear una App, Web o conectar mis herramientas',
   'Resolver una falla técnica urgente o soporte',
   'Seguridad, cámaras 4K o protección de datos',
@@ -96,6 +97,15 @@ export const PROBLEMS: ProblemItem[] = [
   },
   {
     number: '03.',
+    category: 'Marketing y redes en automático',
+    title: 'No tienes tiempo de grabar, diseñar ni publicar todos los días en redes sociales',
+    description:
+      'Creamos y automatizamos tu contenido para Facebook, Instagram y TikTok: Reels, publicaciones programadas y respuestas automáticas que llevan prospectos a tu WhatsApp.',
+    ctaLabel: 'Quiero automatizar mis redes',
+    serviceValue: 'Automatizar marketing, Reels y contenido para redes sociales',
+  },
+  {
+    number: '04.',
     category: 'Tranquilidad técnica',
     title: 'Tu página, red, equipo o sistema falla justo cuando más tienes trabajo',
     description:
@@ -160,6 +170,20 @@ export const SPECIALTY_CARDS: SpecialtyCardData[] = [
       'Controla entradas y salidas sin llaves perdidas',
       'Blinda tu empresa contra hackeos y pérdida de datos',
       'Mantenimiento preventivo para evitar emergencias',
+    ],
+  },
+  {
+    key: 'marketing',
+    number: '05.',
+    title: 'Automatiza tu Marketing y Contenido para Redes Sociales',
+    summary: 'Producción de Reels y TikToks, calendario automático de publicaciones y embudos que convierten visitas en mensajes de WhatsApp.',
+    image: '/src/assets/images/luna_marketing_redes_1796078348390.jpg',
+    imageAlt: 'Estudio de producción de contenido para redes sociales con calendario automatizado y analíticas de campaña',
+    outcomes: [
+      'Reels, TikToks y videos comerciales listos para atraer clientes',
+      'Publicación automática en Facebook, Instagram y TikTok sin estar pegado al celular',
+      'Respuestas automáticas en comentarios e inbox directo a tu WhatsApp',
+      'Identidad visual, catálogos y campañas enfocadas en ventas reales',
     ],
   },
 ];
@@ -339,6 +363,45 @@ export const SECTIONS_DATA: Record<SectionKey, PortfolioSection> = {
         desc: 'Protegemos la información de tus clientes y cuentas contra ataques o secuestro de datos.',
         media: [
           { type: 'image', src: '/src/assets/images/luna_hero_operations_1796075726601.jpg', caption: 'Operación respaldada y protegida' },
+        ],
+      },
+    ],
+  },
+  marketing: {
+    key: 'marketing',
+    title: 'Marketing y Contenido para Redes en Automático',
+    subtitle: 'Videos, publicaciones programadas y embudos automatizados para atraer clientes todos los días sin perder horas grabando o respondiendo a mano.',
+    heroImage: '/src/assets/images/luna_marketing_redes_1796078348390.jpg',
+    heroAlt: 'Sistema automatizado de marketing digital y calendario de redes sociales',
+    points: [
+      {
+        id: 'reels-video',
+        title: 'Reels, TikToks y Video Comercial que Atraen Clientes',
+        desc: 'Piezas cortas, dinámicas y pensadas para retener atención y generar mensajes de clientes interesados.',
+        media: [
+          { type: 'image', src: '/src/assets/images/luna_marketing_redes_1796078348390.jpg', caption: 'Producción y calendario de contenido' },
+          { type: 'youtube', src: 'https://youtube.com/shorts/_Iyef5gRsHI', caption: 'Reel comercial de alto impacto' },
+          { type: 'youtube', src: 'https://youtu.be/5bMHvt2n0DY', caption: 'Edición dinámica para redes sociales' },
+          { type: 'youtube', src: 'https://youtube.com/shorts/vcguZ5HnSI4?si=7yuxbXZmILSQq6K9', caption: 'Campaña completa lista para pautar' },
+        ],
+      },
+      {
+        id: 'automatizacion-redes',
+        title: 'Publicación Programada y Respuesta Automática en Inbox',
+        desc: 'Tu contenido se publica solo en los mejores horarios y cada comentario o mensaje recibe seguimiento automático hacia WhatsApp.',
+        media: [
+          { type: 'image', src: '/src/assets/images/luna_apps_automatizacion_1796075727110.jpg', caption: 'Embudos conectados directo a WhatsApp' },
+          { type: 'youtube', src: 'https://youtube.com/shorts/Wo4QK5JXxUQ?si=O_WWpnrWHvsQdFyP', caption: 'Flujo inteligente de captación' },
+        ],
+      },
+      {
+        id: 'identidad-campanas',
+        title: 'Identidad Visual, Catálogos y Campañas que Convierten',
+        desc: 'Diseño coherente para Facebook, Instagram y TikTok para que tu negocio proyecte confianza profesional desde el primer clic.',
+        media: [
+          { type: 'image', src: 'https://i.postimg.cc/HxhZ3W6V/03-1000307173.jpg', caption: 'Imagen profesional de marca' },
+          { type: 'image', src: 'https://i.postimg.cc/Gmd0mzTz/story.png', caption: 'Planeación estratégica de historias' },
+          { type: 'image', src: 'https://i.postimg.cc/mrn6CSk0/motion.png', caption: 'Animaciones y gráficos para anuncios' },
         ],
       },
     ],
