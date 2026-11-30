@@ -1,0 +1,8 @@
+{
+  "name": "Luna Digital",
+  "description": "Automatización de ventas, WhatsApp 24/7, inventarios, facturación CFDI y soporte técnico digital para negocios en México.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
