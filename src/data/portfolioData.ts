@@ -61,6 +61,7 @@ export const SOCIAL_LINKS = {
   )}`,
   whatsappDirect: WHATSAPP_BASE,
   storeB2B: 'https://b2blunadigital.netlify.app/',
+  facebook: 'https://www.facebook.com/profile.php?id=61596794648666',
   tiktok: 'https://www.tiktok.com/@viewtifulmole',
   youtube: 'https://youtube.com/@lunasolutionteam5328?si=VzrqXE43FjMP0u1V',
 };

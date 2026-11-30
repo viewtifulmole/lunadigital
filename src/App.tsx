@@ -318,6 +318,14 @@ export default function App() {
               Tienda B2B
             </a>
             <a
+              href={SOCIAL_LINKS.facebook}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors hover:text-[#00e65b]"
+            >
+              Facebook
+            </a>
+            <a
               href={SOCIAL_LINKS.tiktok}
               target="_blank"
               rel="noopener noreferrer"
