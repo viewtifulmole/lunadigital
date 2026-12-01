@@ -101,7 +101,7 @@ export default function App() {
               <div className="relative overflow-hidden rounded-xl border border-emerald-500/25 bg-[#0b130d] lg:col-span-5">
                 <img
                   src="/src/assets/images/luna_hero_operations_1796075726601.jpg"
-                  alt="Centro de control operativo empresarial de Luna Digital"
+                  alt="Centro de control operativo empresarial de Luna Digital 369"
                   referrerPolicy="no-referrer"
                   className="h-full min-h-[260px] w-full object-cover"
                 />
@@ -185,7 +185,7 @@ export default function App() {
           <section id="especialidades" className="mb-20 scroll-mt-20">
             <div className="mb-10 max-w-2xl">
               <p className="text-xs font-semibold text-[#00e65b]">
-                Lo que ganas con Luna Digital
+                Lo que ganas con Luna Digital 369
               </p>
               <h2 className="mt-2 font-display text-balance text-2xl font-bold text-white md:text-3xl">
                 Resultados reales que puedes ver funcionando
@@ -319,8 +319,17 @@ export default function App() {
       {/* QUIET FOOTER */}
       <footer className="relative z-10 border-t border-emerald-500/20 bg-[#040705] px-5 py-10 text-center md:px-8">
         <div className="mx-auto flex max-w-[1200px] flex-col items-center justify-between gap-4 md:flex-row">
-          <p className="text-sm text-[#9fb3a4]">
-            © 2026 <span className="font-semibold text-white">Luna Digital</span> — Más tiempo, menos trabajo manual y tranquilidad digital.
+          <p className="flex items-center gap-2 text-sm text-[#9fb3a4]">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              className="h-4 w-4 shrink-0 fill-[#00e65b]"
+            >
+              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z" />
+            </svg>
+            <span>
+              © 2026 <span className="font-semibold text-white">Luna Digital 369</span> — Más tiempo, menos trabajo manual y tranquilidad digital.
+            </span>
           </p>
 
           <nav
@@ -376,7 +385,7 @@ export default function App() {
         href={SOCIAL_LINKS.whatsappHero}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Escribir por WhatsApp a Luna Digital"
+        aria-label="Escribir por WhatsApp a Luna Digital 369"
         className="fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-[#00e65b] text-[#031508] shadow-lg transition-transform duration-150 hover:scale-105 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
       >
         <MessageCircle className="h-6 w-6" aria-hidden="true" />

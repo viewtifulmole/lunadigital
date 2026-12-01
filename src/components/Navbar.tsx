@@ -16,9 +16,16 @@ export function Navbar({ onNavigateHome }: NavbarProps) {
             e.preventDefault();
             onNavigateHome('#inicio');
           }}
-          className="font-display text-lg font-bold tracking-tight text-white whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00e65b] rounded-sm"
+          className="inline-flex items-center gap-2 font-display text-lg font-bold tracking-tight text-white whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00e65b] rounded-sm"
         >
-          Luna Digital
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            className="h-5 w-5 shrink-0 fill-[#00e65b]"
+          >
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z" />
+          </svg>
+          <span>Luna Digital 369</span>
         </a>
 
         {/* Zone 2: 4 concise single-line nav links */}

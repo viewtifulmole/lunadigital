@@ -51,13 +51,13 @@ export const WHATSAPP_BASE = 'https://wa.me/525531377978';
 
 export const SOCIAL_LINKS = {
   whatsappHero: `${WHATSAPP_BASE}?text=${encodeURIComponent(
-    'Hola Luna Digital, quiero una revisión gratuita de 15 minutos para automatizar o resolver un problema digital.'
+    'Hola Luna Digital 369, quiero una revisión gratuita de 15 minutos para automatizar o resolver un problema digital.'
   )}`,
   whatsappUrgent: `${WHATSAPP_BASE}?text=${encodeURIComponent(
-    'Hola Luna Digital, necesito ayuda urgente con un problema digital.'
+    'Hola Luna Digital 369, necesito ayuda urgente con un problema digital.'
   )}`,
   whatsappQuote: `${WHATSAPP_BASE}?text=${encodeURIComponent(
-    'Hola Luna Digital, vi sus ejemplos y quiero una solución similar para mi negocio.'
+    'Hola Luna Digital 369, vi sus ejemplos y quiero una solución similar para mi negocio.'
   )}`,
   whatsappDirect: WHATSAPP_BASE,
   storeB2B: 'https://b2blunadigital.netlify.app/',
