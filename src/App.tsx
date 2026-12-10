@@ -3,8 +3,10 @@ import { ArrowRight, Check, MessageCircle } from 'lucide-react';
 import { AmbientBackdrop } from './components/AmbientBackdrop';
 import { DiagnosticForm } from './components/DiagnosticForm';
 import { Navbar } from './components/Navbar';
+import { NicheCarousel } from './components/NicheCarousel';
 import { PortfolioView } from './components/PortfolioView';
 import {
+  HERO_NICHE_SLIDES,
   PROBLEMS,
   PROCESS_STEPS,
   SERVICE_OPTIONS,
@@ -98,22 +100,13 @@ export default function App() {
                 </div>
               </div>
 
-              <div className="relative overflow-hidden rounded-xl border border-emerald-500/25 bg-[#0b130d] lg:col-span-5">
-                <img
-                  src="/src/assets/images/luna_hero_operations_1796075726601.jpg"
-                  alt="Centro de control operativo empresarial de Luna Digital 369"
-                  referrerPolicy="no-referrer"
-                  className="h-full min-h-[260px] w-full object-cover"
-                />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent p-6">
-                  <p className="text-xs font-semibold text-[#00e65b]">
-                    Operación sin fricciones
-                  </p>
-                  <p className="mt-1 text-sm font-medium text-white">
-                    Menos trabajo manual · Más tiempo, ventas y tranquilidad
-                  </p>
-                </div>
-              </div>
+              <NicheCarousel
+                slides={HERO_NICHE_SLIDES}
+                title="Operación sin fricciones"
+                subtitle="Menos trabajo manual · Más tiempo, ventas y tranquilidad"
+                className="min-h-[280px] rounded-xl border border-emerald-500/25 lg:col-span-5"
+                imageClassName="h-full min-h-[280px] w-full object-cover"
+              />
             </div>
 
             {/* Trust row adjacent to hero */}
@@ -208,21 +201,16 @@ export default function App() {
                         : 'flex flex-col'
                     }`}
                   >
-                    <div
-                      className={`overflow-hidden bg-[#050906] ${
+                    <NicheCarousel
+                      slides={card.slides}
+                      autoPlayMs={6200}
+                      className={
                         isFeatured
                           ? 'aspect-[16/9] border-b border-emerald-500/15 md:col-span-5 md:aspect-auto md:border-b-0 md:border-r'
                           : 'aspect-[16/9] w-full border-b border-emerald-500/15'
-                      }`}
-                    >
-                      <img
-                        src={card.image}
-                        alt={card.imageAlt}
-                        loading="lazy"
-                        referrerPolicy="no-referrer"
-                        className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-[1.03]"
-                      />
-                    </div>
+                      }
+                      imageClassName="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                    />
 
                     <div
                       className={`flex flex-1 flex-col justify-between p-6 ${

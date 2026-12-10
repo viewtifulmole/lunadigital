@@ -22,6 +22,13 @@ export interface PortfolioSection {
   points: PortfolioPoint[];
 }
 
+export interface NicheSlide {
+  src: string;
+  alt: string;
+  niche: string;
+  caption?: string;
+}
+
 export interface SpecialtyCardData {
   key: SectionKey;
   number: string;
@@ -29,6 +36,7 @@ export interface SpecialtyCardData {
   summary: string;
   image: string;
   imageAlt: string;
+  slides: NicheSlide[];
   outcomes: string[];
 }
 
@@ -115,14 +123,84 @@ export const PROBLEMS: ProblemItem[] = [
   },
 ];
 
+export const HERO_NICHE_SLIDES: NicheSlide[] = [
+  {
+    src: '/src/assets/images/micro_tiendita_hero_1796928556999.jpg',
+    alt: 'Tienda de abarrotes y miscelánea atendiendo pedidos por WhatsApp e inventario desde su mostrador',
+    niche: 'Micro negocio · Abarrotes y tienda local',
+  },
+  {
+    src: '/src/assets/images/micro_taqueria_pedidos_1796928695152.jpg',
+    alt: 'Taquería y cocina local recibiendo pedidos automáticos por WhatsApp con ticket impreso',
+    niche: 'Micro negocio · Taquería y comida',
+  },
+  {
+    src: '/src/assets/images/micro_papeleria_impresion_1796928692438.jpg',
+    alt: 'Papelería e impresiones recibiendo archivos y pedidos por WhatsApp sin perder tiempo',
+    niche: 'Micro negocio · Papelería y copias',
+  },
+  {
+    src: '/src/assets/images/micro_ferreteria_inventario_1796928694364.jpg',
+    alt: 'Ferretería local controlando inventario con escáner y generando facturas CFDI 4.0',
+    niche: 'Negocio pequeño · Ferretería y taller',
+  },
+  {
+    src: '/src/assets/images/micro_estetica_citas_1796928693394.jpg',
+    alt: 'Barbería y estética confirmando citas automáticas por WhatsApp sin interrumpir su trabajo',
+    niche: 'Negocio pequeño · Barbería y estética',
+  },
+  {
+    src: '/src/assets/images/micro_consultorio_agenda_1796928694283.jpg',
+    alt: 'Consultorio local con agenda automatizada y recordatorios de citas',
+    niche: 'Negocio mediano · Consultorio y clínica',
+  },
+  {
+    src: '/src/assets/images/niche_negocio_mediano_1796928421602.jpg',
+    alt: 'Negocio mediano coordinando inventarios y facturación automática en oficina',
+    niche: 'Negocio mediano · Oficina y ventas',
+  },
+  {
+    src: '/src/assets/images/luna_hero_operations_1796075726601.jpg',
+    alt: 'Centro de control operativo empresarial de Luna Digital 369',
+    niche: 'Empresas en expansión',
+  },
+];
+
 export const SPECIALTY_CARDS: SpecialtyCardData[] = [
   {
     key: 'logistica',
     number: '01.',
     title: 'Ahorra horas en Logística, Stock y Facturación',
     summary: 'Controla inventario, guías de envío y timbrado CFDI sin capturas repetitivas.',
-    image: '/src/assets/images/luna_logistica_cfdi_1796075726522.jpg',
-    imageAlt: 'Tableta mostrando seguimiento de pedidos y factura CFDI confirmada sobre escritorio oscuro',
+    image: '/src/assets/images/micro_taller_envios_1796928556159.jpg',
+    imageAlt: 'Micro negocio preparando envíos con tablet de pedidos y facturación',
+    slides: [
+      {
+        src: '/src/assets/images/micro_taller_envios_1796928556159.jpg',
+        alt: 'Micro negocio preparando paquetes desde casa con etiquetas automáticas',
+        niche: 'Micro negocio · Envíos desde casa',
+      },
+      {
+        src: '/src/assets/images/micro_ferreteria_inventario_1796928694364.jpg',
+        alt: 'Ferretería local controlando tornillería y generando facturas CFDI 4.0 al instante',
+        niche: 'Negocio pequeño · Ferretería y CFDI',
+      },
+      {
+        src: '/src/assets/images/micro_tiendita_hero_1796928556999.jpg',
+        alt: 'Tienda de abarrotes con control diario de existencias sin contar a mano',
+        niche: 'Micro negocio · Abarrotes',
+      },
+      {
+        src: '/src/assets/images/smb_logistica_envios_1796928422667.jpg',
+        alt: 'Despacho organizado de negocio mediano con entregas y facturación CFDI',
+        niche: 'Negocio mediano · Centro de envíos',
+      },
+      {
+        src: '/src/assets/images/luna_logistica_cfdi_1796075726522.jpg',
+        alt: 'Operación logística multi-área para empresas en expansión',
+        niche: 'Empresas en expansión',
+      },
+    ],
     outcomes: [
       'Sabe qué tienes en inventario sin contar a mano',
       'Guías y envíos organizados solos, sin errores',
@@ -135,8 +213,35 @@ export const SPECIALTY_CARDS: SpecialtyCardData[] = [
     number: '02.',
     title: 'Vende más y opera sin fricciones (Apps e IA)',
     summary: 'Herramientas a tu medida, automatización de WhatsApp y contenido que convierte.',
-    image: '/src/assets/images/luna_apps_automatizacion_1796075727110.jpg',
-    imageAlt: 'Laptop y teléfono mostrando aplicación empresarial y flujo automatizado de mensajes',
+    image: '/src/assets/images/micro_mostrador_whatsapp_1796928556187.jpg',
+    imageAlt: 'Mostrador de negocio pequeño atendiendo clientes con respuestas automáticas de WhatsApp',
+    slides: [
+      {
+        src: '/src/assets/images/micro_mostrador_whatsapp_1796928556187.jpg',
+        alt: 'Pequeño comercio de reparaciones e impresión atendiendo WhatsApp en automático',
+        niche: 'Micro negocio · Mostrador y WhatsApp',
+      },
+      {
+        src: '/src/assets/images/micro_taqueria_pedidos_1796928695152.jpg',
+        alt: 'Taquería recibiendo órdenes automáticas de WhatsApp directo en tablet',
+        niche: 'Micro negocio · Comida y pedidos',
+      },
+      {
+        src: '/src/assets/images/micro_estetica_citas_1796928693394.jpg',
+        alt: 'Barbería y estética agendando clientes 24/7 sin contestar mensaje por mensaje',
+        niche: 'Negocio pequeño · Citas automáticas',
+      },
+      {
+        src: '/src/assets/images/micro_consultorio_agenda_1796928694283.jpg',
+        alt: 'Consultorio con confirmaciones automáticas de citas y recordatorios',
+        niche: 'Negocio mediano · Consultorios',
+      },
+      {
+        src: '/src/assets/images/luna_apps_automatizacion_1796075727110.jpg',
+        alt: 'Sistemas a medida e integraciones para empresas en expansión',
+        niche: 'Empresas en expansión',
+      },
+    ],
     outcomes: [
       'Herramientas a tu medida para trabajar el doble de rápido',
       'Deja de capturar los mismos datos dos veces',
@@ -149,8 +254,35 @@ export const SPECIALTY_CARDS: SpecialtyCardData[] = [
     number: '03.',
     title: 'Trabajo continuo sin caídas ni dolores de cabeza',
     summary: 'Redes estables, servidores en la nube y soporte técnico ágil para tu equipo.',
-    image: '/src/assets/images/luna_infraestructura_cloud_1796075728185.jpg',
-    imageAlt: 'Rack de servidores empresariales y cableado estructurado de fibra óptica',
+    image: '/src/assets/images/micro_oficina_internet_1796928556668.jpg',
+    imageAlt: 'Oficina de pequeño negocio con red ordenada, internet estable y equipos trabajando',
+    slides: [
+      {
+        src: '/src/assets/images/micro_oficina_internet_1796928556668.jpg',
+        alt: 'Local comercial con internet estable, router ordenado y cómputo sin fallas',
+        niche: 'Micro negocio · Oficina y mostrador',
+      },
+      {
+        src: '/src/assets/images/micro_papeleria_impresion_1796928692438.jpg',
+        alt: 'Papelería e impresiones con equipos y red funcionando todo el día',
+        niche: 'Micro negocio · Papelería y ciber',
+      },
+      {
+        src: '/src/assets/images/micro_consultorio_agenda_1796928694283.jpg',
+        alt: 'Clínica y recepción operando sin desconexiones ni caídas de sistema',
+        niche: 'Negocio mediano · Clínicas y despachos',
+      },
+      {
+        src: '/src/assets/images/smb_redes_oficina_1796928423443.jpg',
+        alt: 'Infraestructura de red y respaldos en la nube para negocios medianos',
+        niche: 'Negocio mediano · Red empresarial',
+      },
+      {
+        src: '/src/assets/images/luna_infraestructura_cloud_1796075728185.jpg',
+        alt: 'Rack de servidores y fibra óptica para empresas en expansión',
+        niche: 'Empresas en expansión',
+      },
+    ],
     outcomes: [
       'Internet, oficinas y redes estables todo el día',
       'Rescate rápido cuando un sistema o equipo falla',
@@ -163,8 +295,35 @@ export const SPECIALTY_CARDS: SpecialtyCardData[] = [
     number: '04.',
     title: 'Tranquilidad total: Protege tu negocio y tus datos',
     summary: 'Vigilancia 4K remota, accesos biométricos y protección contra ataques digitales.',
-    image: '/src/assets/images/luna_seguridad_biometrica_1796075728674.jpg',
-    imageAlt: 'Acceso corporativo moderno con cámara de seguridad 4K y control biométrico',
+    image: '/src/assets/images/micro_tienda_camara_1796928557118.jpg',
+    imageAlt: 'Tienda de abarrotes protegida con cámara de seguridad en la entrada y control de acceso',
+    slides: [
+      {
+        src: '/src/assets/images/micro_tienda_camara_1796928557118.jpg',
+        alt: 'Tienda de abarrotes protegida con cámara de vigilancia y control en puerta',
+        niche: 'Micro negocio · Tienda de abarrotes',
+      },
+      {
+        src: '/src/assets/images/micro_ferreteria_inventario_1796928694364.jpg',
+        alt: 'Resguardo de inventario, caja y facturación en ferretería local',
+        niche: 'Negocio pequeño · Ferretería y bodega',
+      },
+      {
+        src: '/src/assets/images/smb_seguridad_local_1796928424795.jpg',
+        alt: 'Comercio mediano con cámara 4K y acceso biométrico',
+        niche: 'Negocio mediano · Local comercial',
+      },
+      {
+        src: '/src/assets/images/luna_seguridad_biometrica_1796075728674.jpg',
+        alt: 'Control biométrico y vigilancia corporativa para oficinas',
+        niche: 'Negocio mediano · Oficinas',
+      },
+      {
+        src: '/src/assets/images/luna_hero_operations_1796075726601.jpg',
+        alt: 'Blindaje digital y operación supervisada para empresas en expansión',
+        niche: 'Empresas en expansión',
+      },
+    ],
     outcomes: [
       'Vigila tu local o bodega en 4K desde tu celular',
       'Controla entradas y salidas sin llaves perdidas',
@@ -177,8 +336,35 @@ export const SPECIALTY_CARDS: SpecialtyCardData[] = [
     number: '05.',
     title: 'Automatiza tu Marketing y Contenido para Redes Sociales',
     summary: 'Producción de Reels y TikToks, calendario automático de publicaciones y embudos que convierten visitas en mensajes de WhatsApp.',
-    image: '/src/assets/images/luna_marketing_redes_1796078348390.jpg',
-    imageAlt: 'Estudio de producción de contenido para redes sociales con calendario automatizado y analíticas de campaña',
+    image: '/src/assets/images/micro_redes_productos_1796928557648.jpg',
+    imageAlt: 'Micro negocio grabando videos cortos de sus productos para TikTok y Facebook',
+    slides: [
+      {
+        src: '/src/assets/images/micro_redes_productos_1796928557648.jpg',
+        alt: 'Micro negocio produciendo Reels y fotos de productos locales para atraer clientes',
+        niche: 'Micro negocio · Productos y taller',
+      },
+      {
+        src: '/src/assets/images/micro_boutique_ropa_1796928694553.jpg',
+        alt: 'Tienda local de ropa y tenis grabando videos cortos con QR directo a WhatsApp',
+        niche: 'Negocio pequeño · Ropa y calzado',
+      },
+      {
+        src: '/src/assets/images/micro_taqueria_pedidos_1796928695152.jpg',
+        alt: 'Negocio de comida convirtiendo anuncios locales en pedidos por WhatsApp',
+        niche: 'Micro negocio · Comida local',
+      },
+      {
+        src: '/src/assets/images/niche_negocio_pequeno_1796928421671.jpg',
+        alt: 'Cafetería y comercio mediano convirtiendo contenido en ventas recurrentes',
+        niche: 'Negocio mediano · Cafetería y boutique',
+      },
+      {
+        src: '/src/assets/images/luna_marketing_redes_1796078348390.jpg',
+        alt: 'Estudio de campañas, calendario automático y analíticas para empresas en expansión',
+        niche: 'Empresas en expansión',
+      },
+    ],
     outcomes: [
       'Reels, TikToks y videos comerciales listos para atraer clientes',
       'Publicación automática en Facebook, Instagram y TikTok sin estar pegado al celular',
