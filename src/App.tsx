@@ -5,6 +5,7 @@ import { DiagnosticForm } from './components/DiagnosticForm';
 import { Navbar } from './components/Navbar';
 import { NicheCarousel } from './components/NicheCarousel';
 import { PortfolioView } from './components/PortfolioView';
+import { PromoBanner } from './components/PromoBanner';
 import {
   HERO_NICHE_SLIDES,
   PROBLEMS,
@@ -37,6 +38,16 @@ export default function App() {
 
   const handleSelectProblem = (serviceValue: string) => {
     setSelectedService(serviceValue);
+    if (activeSection) {
+      setActiveSection(null);
+      window.setTimeout(() => {
+        const contactEl = document.getElementById('contacto');
+        if (contactEl) {
+          contactEl.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 40);
+      return;
+    }
     const contactEl = document.getElementById('contacto');
     if (contactEl) {
       contactEl.scrollIntoView({ behavior: 'smooth' });
@@ -367,6 +378,9 @@ export default function App() {
           </nav>
         </div>
       </footer>
+
+      {/* EMERGING AUTOMATIC PROMO BANNER */}
+      <PromoBanner onSelectService={handleSelectProblem} />
 
       {/* SINGLE COMPACT FLOATING WHATSAPP ACTION */}
       <a

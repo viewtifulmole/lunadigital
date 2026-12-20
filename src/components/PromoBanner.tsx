@@ -1,0 +1,218 @@
+import { useEffect, useState } from 'react';
+import {
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  MessageCircle,
+  X,
+} from 'lucide-react';
+import { WHATSAPP_BASE } from '../data/portfolioData';
+
+interface PromoSlide {
+  id: string;
+  label: string;
+  title: string;
+  description: string;
+  ctaLabel: string;
+  serviceValue: string;
+  whatsappText: string;
+}
+
+const PROMO_SLIDES: PromoSlide[] = [
+  {
+    id: 'luna-impulsa',
+    label: 'Luna Impulsa · Paquete Marketing',
+    title: 'Publica en automático solo al subir tus videos',
+    description:
+      'Crea tu contenido al instante sin complicaciones: programamos tus publicaciones en redes y nosotros nos encargamos de conseguir seguidores reales.',
+    ctaLabel: 'Activar Luna Impulsa',
+    serviceValue: 'Automatizar marketing, Reels y contenido para redes sociales',
+    whatsappText:
+      'Hola Luna Digital 369, me interesa el paquete de marketing Luna Impulsa para publicar en automático y conseguir seguidores.',
+  },
+  {
+    id: 'luna-operaciones',
+    label: 'Luna Operaciones · Gestión sin estrés',
+    title: 'No te compliques con CRMs, ERPs o Excels',
+    description:
+      'Nosotros automatizamos tu documentación, facturas y reportes para que te encargues de las tareas más importantes de tu operación.',
+    ctaLabel: 'Activar Luna Operaciones',
+    serviceValue: 'Automatizar tareas manuales / Excel / Facturación',
+    whatsappText:
+      'Hola Luna Digital 369, me interesa Luna Operaciones para automatizar mi documentación y dejar de complicarme con CRMs, ERPs o Excels.',
+  },
+  {
+    id: 'luna-tienda',
+    label: 'Luna Tienda · E-commerce y B2B',
+    title: 'Tu tienda digital profesional lista para vender fácil',
+    description:
+      'Creamos tu tienda y catálogo B2B para que subas tus imágenes y productos sin complicarte la vida y vendas ahí mismo con herramientas profesionales.',
+    ctaLabel: 'Crear mi Luna Tienda',
+    serviceValue: 'Luna Tienda: tienda digital y catálogo B2B profesional',
+    whatsappText:
+      'Hola Luna Digital 369, me interesa Luna Tienda para crear mi tienda digital B2B profesional y subir mis productos fácilmente.',
+  },
+  {
+    id: 'luna-zero',
+    label: 'Luna Zero · Despegue Digital',
+    title: 'Tu página y redes desde cero, listas para vender',
+    description:
+      'Construimos tu presencia digital completa y te posicionamos en el mercado para que tus clientes te encuentren en Google y redes antes que a tu competencia.',
+    ctaLabel: 'Lanzar Luna Zero',
+    serviceValue: 'Luna Zero: página web, redes sociales y posicionamiento desde cero',
+    whatsappText:
+      'Hola Luna Digital 369, me interesa el paquete Luna Zero para crear mi página web y redes sociales desde cero y posicionarme en el mercado.',
+  },
+  {
+    id: 'luna-seguridad',
+    label: 'Luna Seguridad · Protección Total',
+    title: 'Seguridad de punta, efectiva y al alcance de tu bolsillo',
+    description:
+      'Protege tu negocio o casa con tecnología inteligente, económica y fácil de usar: vigila, controla y recibe alertas en tiempo real desde tu celular.',
+    ctaLabel: 'Cotizar Luna Seguridad',
+    serviceValue: 'Luna Seguridad: sistemas económicos con tecnología de punta',
+    whatsappText:
+      'Hola Luna Digital 369, me interesa Luna Seguridad para proteger mi negocio con un sistema económico y efectivo con tecnología de punta.',
+  },
+];
+
+const ROTATION_MS = 12000;
+
+interface PromoBannerProps {
+  onSelectService: (serviceValue: string) => void;
+}
+
+export function PromoBanner({ onSelectService }: PromoBannerProps) {
+  const [isVisible, setIsVisible] = useState(true);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+
+  useEffect(() => {
+    if (!isVisible || isPaused) return;
+    const reducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+    if (reducedMotion) return;
+
+    const timer = window.setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % PROMO_SLIDES.length);
+    }, ROTATION_MS);
+
+    return () => window.clearInterval(timer);
+  }, [isVisible, isPaused]);
+
+  if (!isVisible) return null;
+
+  const slide = PROMO_SLIDES[activeIndex];
+  const whatsappUrl = `${WHATSAPP_BASE}?text=${encodeURIComponent(slide.whatsappText)}`;
+
+  const handlePrev = () => {
+    setActiveIndex(
+      (prev) => (prev - 1 + PROMO_SLIDES.length) % PROMO_SLIDES.length
+    );
+  };
+
+  const handleNext = () => {
+    setActiveIndex((prev) => (prev + 1) % PROMO_SLIDES.length);
+  };
+
+  return (
+    <aside
+      aria-label="Promociones automáticas de Luna Digital 369"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onFocus={() => setIsPaused(true)}
+      onBlur={() => setIsPaused(false)}
+      className="animate-promo-enter fixed bottom-20 left-3 right-3 z-40 overflow-hidden rounded-xl border border-[#e6008a]/55 bg-[#12070d]/95 shadow-2xl shadow-black/65 backdrop-blur-md sm:bottom-5 sm:left-5 sm:right-auto sm:w-[410px]"
+    >
+      {/* Top thin progress indicator */}
+      <div className="h-0.5 w-full overflow-hidden bg-[#e6008a]/20" aria-hidden="true">
+        <div
+          key={slide.id}
+          className="animate-promo-progress h-full w-full bg-[#ff3ea5]"
+          style={{
+            animationDuration: `${ROTATION_MS}ms`,
+            animationPlayState: isPaused ? 'paused' : 'running',
+          }}
+        />
+      </div>
+
+      <div className="p-4 sm:p-5">
+        <div className="flex items-start justify-between gap-3">
+          <p className="text-xs font-semibold text-[#ff5cb3] leading-snug">
+            {slide.label}
+            <span className="mx-1.5 text-white/35" aria-hidden="true">
+              ·
+            </span>
+            <span className="font-mono text-[11px] font-normal text-[#e0c8d5] tabular-nums">
+              {activeIndex + 1}/{PROMO_SLIDES.length}
+            </span>
+          </p>
+
+          <button
+            type="button"
+            onClick={() => setIsVisible(false)}
+            aria-label="Cerrar banner"
+            className="-mr-1 -mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[#e0c8d5] transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff3ea5]"
+          >
+            <X className="h-4 w-4" aria-hidden="true" />
+          </button>
+        </div>
+
+        <div className="mt-1.5 min-h-[96px]">
+          <h3 className="font-display text-base font-bold leading-snug text-white sm:text-lg">
+            {slide.title}
+          </h3>
+          <p className="mt-1.5 text-xs leading-relaxed text-[#ecdce5] sm:text-sm">
+            {slide.description}
+          </p>
+        </div>
+
+        <div className="mt-3.5 flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                onSelectService(slide.serviceValue);
+                setIsVisible(false);
+              }}
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-[#d1007b] px-3.5 py-2 text-xs font-bold text-white transition-colors duration-150 hover:bg-[#ff2b9c] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white whitespace-nowrap"
+            >
+              <span>{slide.ctaLabel}</span>
+              <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            </button>
+
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#e6008a]/50 px-3 py-2 text-xs font-semibold text-white transition-colors duration-150 hover:border-white hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff3ea5] whitespace-nowrap"
+            >
+              <MessageCircle className="h-3.5 w-3.5 shrink-0 text-[#ff5cb3]" aria-hidden="true" />
+              <span>WhatsApp</span>
+            </a>
+          </div>
+
+          <div className="flex shrink-0 items-center gap-1">
+            <button
+              type="button"
+              onClick={handlePrev}
+              aria-label="Anterior promoción"
+              className="flex h-8 w-8 items-center justify-center rounded-md border border-white/20 text-[#e0c8d5] transition-colors hover:border-[#ff3ea5] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff3ea5]"
+            >
+              <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={handleNext}
+              aria-label="Siguiente promoción"
+              className="flex h-8 w-8 items-center justify-center rounded-md border border-white/20 text-[#e0c8d5] transition-colors hover:border-[#ff3ea5] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff3ea5]"
+            >
+              <ChevronRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+  );
+}
