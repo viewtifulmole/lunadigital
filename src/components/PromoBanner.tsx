@@ -129,13 +129,19 @@ export function PromoBanner({ onSelectService }: PromoBannerProps) {
       onMouseLeave={() => setIsPaused(false)}
       onFocus={() => setIsPaused(true)}
       onBlur={() => setIsPaused(false)}
-      className="animate-promo-enter fixed bottom-20 left-3 right-3 z-40 overflow-hidden rounded-xl border border-[#e6008a]/55 bg-[#12070d]/95 shadow-2xl shadow-black/65 backdrop-blur-md sm:bottom-5 sm:left-5 sm:right-auto sm:w-[410px]"
+      className="animate-promo-enter fixed bottom-20 left-3 right-3 z-40 overflow-hidden rounded-xl border border-[#ff3ea5]/45 bg-[#1a0812]/52 shadow-[0_16px_48px_rgba(0,0,0,0.45),0_0_26px_rgba(230,0,138,0.18)] ring-1 ring-inset ring-white/15 backdrop-blur-xl backdrop-saturate-150 sm:bottom-5 sm:left-5 sm:right-auto sm:w-[410px]"
     >
+      {/* Subtle frosted glass sheen */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/[0.12] via-transparent to-[#e6008a]/[0.10]"
+      />
+
       {/* Top thin progress indicator */}
-      <div className="h-0.5 w-full overflow-hidden bg-[#e6008a]/20" aria-hidden="true">
+      <div className="relative z-10 h-0.5 w-full overflow-hidden bg-white/15" aria-hidden="true">
         <div
           key={slide.id}
-          className="animate-promo-progress h-full w-full bg-[#ff3ea5]"
+          className="animate-promo-progress h-full w-full bg-[#ff4da9]"
           style={{
             animationDuration: `${ROTATION_MS}ms`,
             animationPlayState: isPaused ? 'paused' : 'running',
@@ -143,14 +149,14 @@ export function PromoBanner({ onSelectService }: PromoBannerProps) {
         />
       </div>
 
-      <div className="p-4 sm:p-5">
+      <div className="relative z-10 p-4 sm:p-5">
         <div className="flex items-start justify-between gap-3">
-          <p className="text-xs font-semibold text-[#ff5cb3] leading-snug">
+          <p className="text-xs font-semibold text-[#ff70bb] leading-snug drop-shadow-[0_1px_2px_rgba(0,0,0,0.65)]">
             {slide.label}
-            <span className="mx-1.5 text-white/35" aria-hidden="true">
+            <span className="mx-1.5 text-white/45" aria-hidden="true">
               ·
             </span>
-            <span className="font-mono text-[11px] font-normal text-[#e0c8d5] tabular-nums">
+            <span className="font-mono text-[11px] font-normal text-white/85 tabular-nums">
               {activeIndex + 1}/{PROMO_SLIDES.length}
             </span>
           </p>
@@ -159,20 +165,20 @@ export function PromoBanner({ onSelectService }: PromoBannerProps) {
             type="button"
             onClick={() => setIsVisible(false)}
             aria-label="Cerrar banner"
-            className="-mr-1 -mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[#e0c8d5] transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff3ea5]"
+            className="-mr-1 -mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/[0.05] text-white/85 transition-colors hover:bg-white/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff4da9]"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
         <div className="mt-1.5 min-h-[112px]">
-          <h3 className="font-display text-base font-bold leading-snug text-white sm:text-lg">
+          <h3 className="font-display text-base font-bold leading-snug text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.7)] sm:text-lg">
             {slide.title}
           </h3>
-          <p className="mt-1.5 text-xs leading-relaxed text-[#ecdce5] sm:text-sm">
+          <p className="mt-1.5 text-xs leading-relaxed text-white/90 drop-shadow-[0_1px_2px_rgba(0,0,0,0.65)] sm:text-sm">
             {slide.description}
           </p>
-          <p className="mt-2 text-[11px] font-semibold text-[#ff8ac8] sm:text-xs">
+          <p className="mt-2 text-[11px] font-semibold text-[#ff9ad0] drop-shadow-[0_1px_2px_rgba(0,0,0,0.7)] sm:text-xs">
             {slide.priceNote}
           </p>
         </div>
@@ -185,7 +191,7 @@ export function PromoBanner({ onSelectService }: PromoBannerProps) {
                 onSelectService(slide.serviceValue);
                 setIsVisible(false);
               }}
-              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-[#d1007b] px-3.5 py-2 text-xs font-bold text-white transition-colors duration-150 hover:bg-[#ff2b9c] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white whitespace-nowrap"
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-[#d1007b]/90 px-3.5 py-2 text-xs font-bold text-white shadow-sm ring-1 ring-inset ring-white/20 backdrop-blur-sm transition-colors duration-150 hover:bg-[#ff2b9c] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white whitespace-nowrap"
             >
               <span>{slide.ctaLabel}</span>
               <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -195,9 +201,9 @@ export function PromoBanner({ onSelectService }: PromoBannerProps) {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#e6008a]/50 px-3 py-2 text-xs font-semibold text-white transition-colors duration-150 hover:border-white hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff3ea5] whitespace-nowrap"
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-white/25 bg-white/[0.08] px-3 py-2 text-xs font-semibold text-white backdrop-blur-sm transition-colors duration-150 hover:border-[#ff4da9] hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff4da9] whitespace-nowrap"
             >
-              <MessageCircle className="h-3.5 w-3.5 shrink-0 text-[#ff5cb3]" aria-hidden="true" />
+              <MessageCircle className="h-3.5 w-3.5 shrink-0 text-[#ff70bb]" aria-hidden="true" />
               <span>WhatsApp</span>
             </a>
           </div>
@@ -207,7 +213,7 @@ export function PromoBanner({ onSelectService }: PromoBannerProps) {
               type="button"
               onClick={handlePrev}
               aria-label="Anterior promoción"
-              className="flex h-8 w-8 items-center justify-center rounded-md border border-white/20 text-[#e0c8d5] transition-colors hover:border-[#ff3ea5] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff3ea5]"
+              className="flex h-8 w-8 items-center justify-center rounded-md border border-white/25 bg-white/[0.06] text-white/90 backdrop-blur-sm transition-colors hover:border-[#ff4da9] hover:bg-white/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff4da9]"
             >
               <ChevronLeft className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -215,7 +221,7 @@ export function PromoBanner({ onSelectService }: PromoBannerProps) {
               type="button"
               onClick={handleNext}
               aria-label="Siguiente promoción"
-              className="flex h-8 w-8 items-center justify-center rounded-md border border-white/20 text-[#e0c8d5] transition-colors hover:border-[#ff3ea5] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff3ea5]"
+              className="flex h-8 w-8 items-center justify-center rounded-md border border-white/25 bg-white/[0.06] text-white/90 backdrop-blur-sm transition-colors hover:border-[#ff4da9] hover:bg-white/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff4da9]"
             >
               <ChevronRight className="h-4 w-4" aria-hidden="true" />
             </button>
