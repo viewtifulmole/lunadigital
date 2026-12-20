@@ -13,6 +13,7 @@ interface PromoSlide {
   label: string;
   title: string;
   description: string;
+  priceNote: string;
   ctaLabel: string;
   serviceValue: string;
   whatsappText: string;
@@ -25,6 +26,7 @@ const PROMO_SLIDES: PromoSlide[] = [
     title: 'Publica en automático solo al subir tus videos',
     description:
       'Crea tu contenido al instante sin complicaciones: programamos tus publicaciones en redes y nosotros nos encargamos de conseguir seguidores reales.',
+    priceNote: 'Planes accesibles desde micro negocios · Cotiza sin compromiso',
     ctaLabel: 'Activar Luna Impulsa',
     serviceValue: 'Automatizar marketing, Reels y contenido para redes sociales',
     whatsappText:
@@ -36,6 +38,7 @@ const PROMO_SLIDES: PromoSlide[] = [
     title: 'No te compliques con CRMs, ERPs o Excels',
     description:
       'Nosotros automatizamos tu documentación, facturas y reportes para que te encargues de las tareas más importantes de tu operación.',
+    priceNote: 'Planes accesibles a tu medida · Pagas solo por lo que usas',
     ctaLabel: 'Activar Luna Operaciones',
     serviceValue: 'Automatizar tareas manuales / Excel / Facturación',
     whatsappText:
@@ -47,6 +50,7 @@ const PROMO_SLIDES: PromoSlide[] = [
     title: 'Tu tienda digital profesional lista para vender fácil',
     description:
       'Creamos tu tienda y catálogo B2B para que subas tus imágenes y productos sin complicarte la vida y vendas ahí mismo con herramientas profesionales.',
+    priceNote: 'Planes accesibles sin rentas caras · Cotiza sin compromiso',
     ctaLabel: 'Crear mi Luna Tienda',
     serviceValue: 'Luna Tienda: tienda digital y catálogo B2B profesional',
     whatsappText:
@@ -58,6 +62,7 @@ const PROMO_SLIDES: PromoSlide[] = [
     title: 'Tu página y redes desde cero, listas para vender',
     description:
       'Construimos tu presencia digital completa y te posicionamos en el mercado para que tus clientes te encuentren en Google y redes antes que a tu competencia.',
+    priceNote: 'Planes accesibles para empezar hoy · Sin letras chiquitas',
     ctaLabel: 'Lanzar Luna Zero',
     serviceValue: 'Luna Zero: página web, redes sociales y posicionamiento desde cero',
     whatsappText:
@@ -69,6 +74,7 @@ const PROMO_SLIDES: PromoSlide[] = [
     title: 'Seguridad de punta, efectiva y al alcance de tu bolsillo',
     description:
       'Protege tu negocio o casa con tecnología inteligente, económica y fácil de usar: vigila, controla y recibe alertas en tiempo real desde tu celular.',
+    priceNote: 'Planes accesibles y presupuesto claro · Sin sorpresas',
     ctaLabel: 'Cotizar Luna Seguridad',
     serviceValue: 'Luna Seguridad: sistemas económicos con tecnología de punta',
     whatsappText:
@@ -159,12 +165,15 @@ export function PromoBanner({ onSelectService }: PromoBannerProps) {
           </button>
         </div>
 
-        <div className="mt-1.5 min-h-[96px]">
+        <div className="mt-1.5 min-h-[112px]">
           <h3 className="font-display text-base font-bold leading-snug text-white sm:text-lg">
             {slide.title}
           </h3>
           <p className="mt-1.5 text-xs leading-relaxed text-[#ecdce5] sm:text-sm">
             {slide.description}
+          </p>
+          <p className="mt-2 text-[11px] font-semibold text-[#ff8ac8] sm:text-xs">
+            {slide.priceNote}
           </p>
         </div>
 
