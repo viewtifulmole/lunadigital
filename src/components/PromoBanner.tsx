@@ -33,6 +33,18 @@ const PROMO_SLIDES: PromoSlide[] = [
       'Hola Luna Digital 369, me interesa el paquete de marketing Luna Impulsa para publicar en automático y conseguir seguidores.',
   },
   {
+    id: 'luna-bot',
+    label: 'Luna Bot · Atención 24/7',
+    title: 'Responde al instante y no pierdas ni un solo cliente',
+    description:
+      'Atiende a tus clientes y prospectos en automático día y noche: resuelve dudas frecuentes, filtra interesados reales y canaliza cada chat con la persona indicada.',
+    priceNote: 'Planes accesibles para no perder ventas · Cotiza sin compromiso',
+    ctaLabel: 'Activar Luna Bot',
+    serviceValue: 'Luna Bot: atención automática 24/7 y canalización de prospectos',
+    whatsappText:
+      'Hola Luna Digital 369, me interesa Luna Bot para contestar automáticamente a mis clientes y prospectos las 24 horas y canalizarlos correctamente.',
+  },
+  {
     id: 'luna-operaciones',
     label: 'Luna Operaciones · Gestión sin estrés',
     title: 'No te compliques con CRMs, ERPs o Excels',

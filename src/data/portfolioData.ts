@@ -77,6 +77,7 @@ export const SOCIAL_LINKS = {
 export const SERVICE_OPTIONS: string[] = [
   'Automatizar tareas manuales / Excel / Facturación',
   'Atención automática 24/7 y más ventas',
+  'Luna Bot: atención automática 24/7 y canalización de prospectos',
   'Automatizar marketing, Reels y contenido para redes sociales',
   'Luna Zero: página web, redes sociales y posicionamiento desde cero',
   'Luna Tienda: tienda digital y catálogo B2B profesional',
